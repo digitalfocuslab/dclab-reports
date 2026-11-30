@@ -1,36 +1,36 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 4903.95,
-  "impressions": 37432,
-  "clicks": 850,
-  "leads": 90
+  "spend": 4977.08,
+  "impressions": 38172,
+  "clicks": 863,
+  "leads": 91
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 2966.63,
-  "impressions": 12745,
-  "clicks": 381,
+  "spend": 2985.55,
+  "impressions": 12830,
+  "clicks": 383,
   "leads": 44
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 413.37,
-  "impressions": 2057,
-  "clicks": 65,
+  "spend": 416.62,
+  "impressions": 2075,
+  "clicks": 67,
   "leads": 9
  },
  {
   "ad": "Static_WC_Save me some",
-  "spend": 356.71,
-  "impressions": 1030,
-  "clicks": 43,
+  "spend": 361.86,
+  "impressions": 1046,
+  "clicks": 45,
   "leads": 5
  },
  {
   "ad": "Video_Debit Order",
-  "spend": 330.22,
-  "impressions": 892,
+  "spend": 330.41,
+  "impressions": 893,
   "clicks": 22,
   "leads": 1
  },
@@ -64,29 +64,29 @@
  },
  {
   "ad": "Static_Debit Order_1",
-  "spend": 30.32,
-  "impressions": 179,
+  "spend": 30.62,
+  "impressions": 181,
   "clicks": 2,
   "leads": 1
  },
  {
   "ad": "Static_Statement_1",
-  "spend": 23.55,
-  "impressions": 101,
+  "spend": 24.15,
+  "impressions": 103,
   "clicks": 1,
   "leads": 0
  },
  {
   "ad": "Carousel_Statement",
-  "spend": 14.96,
-  "impressions": 105,
-  "clicks": 4,
+  "spend": 20.08,
+  "impressions": 135,
+  "clicks": 7,
   "leads": 1
  },
  {
   "ad": "Static_Statement_2",
-  "spend": 12.51,
-  "impressions": 70,
+  "spend": 12.62,
+  "impressions": 73,
   "clicks": 3,
   "leads": 1
  },
@@ -113,8 +113,8 @@
  },
  {
   "ad": "Carousel_Debit Order",
-  "spend": 6.57,
-  "impressions": 43,
+  "spend": 8.57,
+  "impressions": 55,
   "clicks": 3,
   "leads": 1
  },
@@ -127,15 +127,15 @@
  },
  {
   "ad": "Carousel_Medical Aid",
-  "spend": 1.58,
-  "impressions": 16,
+  "spend": 1.75,
+  "impressions": 17,
   "clicks": 0,
   "leads": 0
  },
  {
   "ad": "Carousel_Back to School",
-  "spend": 0.7,
-  "impressions": 10,
+  "spend": 0.89,
+  "impressions": 13,
   "clicks": 0,
   "leads": 0
  }
