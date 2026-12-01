@@ -1,16 +1,16 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 6927.6,
-  "impressions": 61647,
-  "clicks": 1284,
-  "leads": 130
+  "spend": 7102.31,
+  "impressions": 63265,
+  "clicks": 1319,
+  "leads": 137
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 3184.37,
-  "impressions": 13881,
-  "clicks": 418,
+  "spend": 3215.03,
+  "impressions": 13983,
+  "clicks": 420,
   "leads": 50
  },
  {
@@ -22,9 +22,9 @@
  },
  {
   "ad": "Static_WC_Save me some",
-  "spend": 397.08,
-  "impressions": 1154,
-  "clicks": 48,
+  "spend": 403.35,
+  "impressions": 1171,
+  "clicks": 49,
   "leads": 6
  },
  {
@@ -92,8 +92,8 @@
  },
  {
   "ad": "Static_Statement_2",
-  "spend": 13.13,
-  "impressions": 83,
+  "spend": 13.18,
+  "impressions": 84,
   "clicks": 3,
   "leads": 1
  },
