@@ -41,8 +41,8 @@ def windsor(connector, fields, account):
         "date_from": START,
         "date_to": date_to,
         "select_accounts": account,
-        # Make Windsor re-fetch the last 2 days from Meta instead of serving its cached copy
-        "refresh_since": "2d",
+        # Make Windsor re-fetch the last 3 days from Meta instead of serving its cached copy
+        "refresh_since": "3d",
         "refresh_interval": "1h",
     }
     url = "https://connectors.windsor.ai/" + connector + "?" + urllib.parse.urlencode(params)
