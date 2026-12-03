@@ -1,15 +1,15 @@
-name: Update Worth report
+name: Worth | January has entered the chat | report update
 
 on:
   schedule:
-    - cron: "23 * * * *"   # every hour (UTC) so a slot GitHub skips or delays never leaves the page stale for long
+    - cron: "35 */3 * * *"   # backup only, every 3 hours (UTC). cron-job.org starts it every hour.
   workflow_dispatch:         # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
   pages: write
 
-concurrency: worth-report
+concurrency: worth-january-chat-report
 
 jobs:
   update:
@@ -20,16 +20,16 @@ jobs:
       - name: Pull fresh numbers from Windsor.ai
         env:
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
-        run: python3 update_worth.py
+        run: python3 update_worth_january_chat.py
       - name: Save the new numbers
         run: |
           git config user.name "dclab-report-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add worth-*.json
+          git add worth-january-chat-*.json
           if git diff --cached --quiet; then
             echo "No changes."
           else
-            git commit -m "Update Worth report data"
+            git commit -m "Update Worth January has entered the chat data"
             git push
             curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
