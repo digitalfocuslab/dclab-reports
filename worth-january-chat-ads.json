@@ -1,30 +1,30 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 9106.75,
-  "impressions": 88242,
-  "clicks": 1873,
+  "spend": 9138.93,
+  "impressions": 88605,
+  "clicks": 1876,
   "leads": 196,
-  "spend_3d": 4128.01,
-  "leads_3d": 105
+  "spend_3d": 2131.27,
+  "leads_3d": 64
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 3683.94,
-  "impressions": 17605,
-  "clicks": 491,
+  "spend": 3687.85,
+  "impressions": 17617,
+  "clicks": 492,
   "leads": 62,
-  "spend_3d": 698.39,
-  "leads_3d": 18
+  "spend_3d": 494.04,
+  "leads_3d": 12
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 3521.39,
-  "impressions": 40208,
-  "clicks": 796,
-  "leads": 96,
-  "spend_3d": 3104.77,
-  "leads_3d": 87
+  "spend": 3639.21,
+  "impressions": 41463,
+  "clicks": 832,
+  "leads": 103,
+  "spend_3d": 3204.69,
+  "leads_3d": 93
  },
  {
   "ad": "Static_WC_Save me some",
@@ -32,17 +32,17 @@
   "impressions": 1301,
   "clicks": 53,
   "leads": 7,
-  "spend_3d": 71.05,
-  "leads_3d": 2
+  "spend_3d": 34.51,
+  "leads_3d": 1
  },
  {
   "ad": "Video_Debit Order",
-  "spend": 359.49,
-  "impressions": 1045,
-  "clicks": 26,
-  "leads": 1,
-  "spend_3d": 29.08,
-  "leads_3d": 0
+  "spend": 360.95,
+  "impressions": 1056,
+  "clicks": 27,
+  "leads": 2,
+  "spend_3d": 30.54,
+  "leads_3d": 1
  },
  {
   "ad": "Static_Back to School_1",
@@ -50,7 +50,7 @@
   "impressions": 660,
   "clicks": 15,
   "leads": 0,
-  "spend_3d": 3.12,
+  "spend_3d": 2.02,
   "leads_3d": 0
  },
  {
@@ -68,7 +68,7 @@
   "impressions": 275,
   "clicks": 3,
   "leads": 0,
-  "spend_3d": 0.72,
+  "spend_3d": 0.65,
   "leads_3d": 0
  },
  {
@@ -77,7 +77,7 @@
   "impressions": 416,
   "clicks": 8,
   "leads": 1,
-  "spend_3d": 37.85,
+  "spend_3d": 18.12,
   "leads_3d": 0
  },
  {
@@ -86,7 +86,7 @@
   "impressions": 252,
   "clicks": 4,
   "leads": 0,
-  "spend_3d": 2.07,
+  "spend_3d": 2.04,
   "leads_3d": 0
  },
  {
@@ -95,16 +95,16 @@
   "impressions": 286,
   "clicks": 3,
   "leads": 1,
-  "spend_3d": 8.13,
+  "spend_3d": 7.0,
   "leads_3d": 0
  },
  {
   "ad": "Carousel_Debit Order",
-  "spend": 30.96,
-  "impressions": 188,
+  "spend": 31.8,
+  "impressions": 192,
   "clicks": 4,
   "leads": 1,
-  "spend_3d": 22.39,
+  "spend_3d": 18.32,
   "leads_3d": 0
  },
  {
@@ -113,7 +113,7 @@
   "impressions": 104,
   "clicks": 1,
   "leads": 0,
-  "spend_3d": 0.05,
+  "spend_3d": 0.0,
   "leads_3d": 0
  },
  {
@@ -122,7 +122,7 @@
   "impressions": 106,
   "clicks": 4,
   "leads": 1,
-  "spend_3d": 3.18,
+  "spend_3d": 2.62,
   "leads_3d": 0
  },
  {
@@ -131,16 +131,16 @@
   "impressions": 79,
   "clicks": 2,
   "leads": 0,
-  "spend_3d": 3.75,
+  "spend_3d": 2.99,
   "leads_3d": 0
  },
  {
   "ad": "Video_Statement",
-  "spend": 12.91,
-  "impressions": 50,
+  "spend": 13.97,
+  "impressions": 52,
   "clicks": 1,
   "leads": 0,
-  "spend_3d": 3.92,
+  "spend_3d": 4.35,
   "leads_3d": 0
  },
  {
@@ -158,7 +158,7 @@
   "impressions": 35,
   "clicks": 0,
   "leads": 0,
-  "spend_3d": 3.93,
+  "spend_3d": 0.91,
   "leads_3d": 0
  },
  {
@@ -167,7 +167,7 @@
   "impressions": 33,
   "clicks": 1,
   "leads": 0,
-  "spend_3d": 0.31,
+  "spend_3d": 0.12,
   "leads_3d": 0
  },
  {
@@ -176,7 +176,7 @@
   "impressions": 24,
   "clicks": 0,
   "leads": 0,
-  "spend_3d": 1.45,
+  "spend_3d": 1.03,
   "leads_3d": 0
  }
 ]
