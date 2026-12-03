@@ -11,7 +11,92 @@
  },
  {
   "ad": "Static_WC_The December receipt",
-  "form_leads": 58,
+  "form_leads": 59,
   "discovery_yes": 42
+ },
+ {
+  "ad": "Static_WC_Save me some",
+  "form_leads": 7,
+  "discovery_yes": 5
+ },
+ {
+  "ad": "Video_Debit Order",
+  "form_leads": 1,
+  "discovery_yes": 1
+ },
+ {
+  "ad": "Static_Back to School_1",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Static_Medical Aid_2",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Video_Back to School",
+  "form_leads": 2,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Carousel_Statement",
+  "form_leads": 1,
+  "discovery_yes": 1
+ },
+ {
+  "ad": "Static_Back to School_2",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Static_Debit Order_1",
+  "form_leads": 1,
+  "discovery_yes": 1
+ },
+ {
+  "ad": "Carousel_Debit Order",
+  "form_leads": 1,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Static_Statement_1",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Static_Statement_2",
+  "form_leads": 1,
+  "discovery_yes": 1
+ },
+ {
+  "ad": "Video_Medical Aid",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Video_Statement",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Static_Debit Order_2",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Static_Medical Aid_1",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Carousel_Medical Aid",
+  "form_leads": 0,
+  "discovery_yes": 0
+ },
+ {
+  "ad": "Carousel_Back to School",
+  "form_leads": 0,
+  "discovery_yes": 0
  }
 ]
