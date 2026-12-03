@@ -56,6 +56,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
 .wr-sign{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}
 .wr-sign b{color:var(--purple)}
 .wr-err{color:#a32d2d;font-size:14px;padding:12px}
+.wr-sb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:6px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wr-sb:last-child{border-bottom:0}
+.wr-sb-name{font-size:14px;line-height:1.3;word-break:break-word}
+.wr-sb-meta{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.wr-sb-bars{display:flex;flex-direction:column;gap:4px}
+.wr-sb-row{display:flex;align-items:center;gap:8px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.wr-sb-track{flex:1;height:10px;background:var(--grid);border-radius:5px;overflow:hidden}
+.wr-sb-fill{height:100%;border-radius:5px}
+.wr-sb-val{width:42px;text-align:right}
+.wr-proj-hi td:first-child{font-weight:700}
+@media (max-width:600px){.wr-sb{grid-template-columns:1fr}}
 @media (max-width:600px){.wr-kpis{grid-template-columns:1fr 1fr}.wr-title{font-size:28px}.wr-logo-worth{height:52px}}
 @media print{body{background:#fff}.wr-brand,.wr-brand-strip,.wr-meter-fill,.wr-kpis .wr-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
@@ -102,6 +113,18 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
     </div>
   </section>
 
+  <section id="projection">
+    <h2 class="wr-h2">Lead projection to 13 December</h2>
+    <p class="wr-cap">How many more leads the remaining budget should bring in. <span id="proj-basis"></span></p>
+    <div class="wr-tablewrap">
+      <table class="wr-table">
+        <thead><tr><th>Scenario</th><th>Cost per lead</th><th>Leads per day</th><th>More leads</th><th>Campaign total</th></tr></thead>
+        <tbody id="proj-body"></tbody>
+      </table>
+    </div>
+    <p class="wr-note" style="margin-top:8px">High: the last 3 days' cost per lead holds. Medium: halfway between the last 3 days and the campaign average. Low: cost per lead rises to 20% above the campaign average. Recalculated with every update.</p>
+  </section>
+
   <section class="wr-grid2">
     <div>
       <h2 class="wr-h2">Leads per day</h2>
@@ -112,6 +135,18 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
       <h2 class="wr-h2">Cost per lead per day</h2>
       <p class="wr-cap">Amount spent divided by leads, each day. The hollow dot is today so far.</p>
       <div class="wr-chart" id="cplday"></div>
+    </div>
+  </section>
+
+  <section id="spend-split">
+    <h2 class="wr-h2">Where Meta is putting the budget</h2>
+    <p class="wr-cap">Meta's delivery system moves spend towards the ads it expects to perform best. Each ad's share of spend for the whole campaign, and for the last 3 days, shows where it is heading now.</p>
+    <div class="wr-card">
+      <div class="wr-legend" style="justify-content:flex-start;margin-bottom:10px">
+        <div><span class="wr-sw" style="background:#8D29B6"></span>Campaign to date</div>
+        <div><span class="wr-sw" style="background:#31CDCB"></span>Last 3 days</div>
+      </div>
+      <div id="spendbars"></div>
     </div>
   </section>
 
@@ -141,7 +176,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
 
   <details class="wr-foot">
     <summary>How these numbers are worked out</summary>
-    <p>Leads, spend, reach and clicks come from Meta Ads for the "January has entered the chat" campaign. The form answers come from the Instant Form itself, so the form total can differ slightly from Meta's lead count. Meta's test lead is left out. Cost per lead is amount spent divided by Meta leads. Click-through rate is clicks divided by impressions. Today's figures are partial and update at about 08:00 and 16:00.</p>
+    <p>Leads, spend, reach and clicks come from Meta Ads for the "January has entered the chat" campaign. The form answers come from the Instant Form itself, so the form total can differ slightly from Meta's lead count. Meta's test lead is left out. Cost per lead is amount spent divided by Meta leads. Click-through rate is clicks divided by impressions. Today's figures are partial and the page updates about every hour. The projection assumes Meta spends the full R50,000 budget by 13 December.</p>
   </details>
   <div class="wr-sign">
     <span>Prepared for Worth by <b>DC Lab</b>, the 'Action'cy that gets things done.</span>
@@ -222,6 +257,62 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
       td.appendChild(rk); td.appendChild(nm); tr.appendChild(td);
       cells.forEach(function (v) { var x = document.createElement('td'); x.textContent = v; tr.appendChild(x); });
       tb.appendChild(tr);
+    });
+
+    projection(c, daily, spend, leads, budget, end, asOf);
+    spendSplit(ads);
+  }
+
+  function projection(c, daily, spend, leads, budget, end, asOf) {
+    var sec = document.getElementById('projection');
+    var remaining = budget - spend, daysLeft = (end - asOf) / 86400000;
+    if (!(remaining > 0) || !(daysLeft > 0.25) || !leads) { sec.hidden = true; return; }
+    var last3 = daily.slice(-3);
+    var s3 = d3.sum(last3, function (d) { return +d.spend; }), l3 = d3.sum(last3, function (d) { return +d.leads; });
+    var recent = l3 ? s3 / l3 : spend / leads, avg = spend / leads;
+    var lo = Math.min(recent, avg), hi = Math.max(recent, avg);
+    var rows = [['High', lo], ['Medium', (lo + hi) / 2], ['Low', hi * 1.2]];
+    document.getElementById('proj-basis').textContent = F.r0(remaining) + ' of budget left, about ' + F.r0(remaining / daysLeft) + ' a day for ' + d3.format('.1f')(daysLeft) + ' days.';
+    var tb = document.getElementById('proj-body'); tb.innerHTML = '';
+    var round10 = function (v) { return Math.round(v / 10) * 10; };
+    rows.forEach(function (row) {
+      var more = remaining / row[1];
+      var cells = [row[0], '~' + F.r0(row[1]), '~' + F.int(more / daysLeft), '~' + F.int(round10(more)), '~' + F.int(round10(leads + more))];
+      var tr = document.createElement('tr'); if (row[0] === 'Medium') tr.className = 'wr-proj-hi';
+      cells.forEach(function (v) { var x = document.createElement('td'); x.textContent = v; tr.appendChild(x); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function spendSplit(ads) {
+    var box = document.getElementById('spendbars'); box.innerHTML = '';
+    var tot = d3.sum(ads, function (a) { return +a.spend; });
+    var tot3 = d3.sum(ads, function (a) { return +(a.spend_3d || 0); });
+    var has3 = tot3 > 0;
+    var shown = ads.filter(function (a) { return tot && (+a.spend / tot >= 0.01 || (has3 && +(a.spend_3d || 0) / tot3 >= 0.01)); })
+      .sort(function (a, b) { return b.spend - a.spend; }).slice(0, 8);
+    var rest = ads.filter(function (a) { return shown.indexOf(a) < 0; });
+    if (rest.length) shown = shown.concat([{ ad: 'Other ads (' + rest.length + ')', spend: d3.sum(rest, function (a) { return +a.spend; }), spend_3d: d3.sum(rest, function (a) { return +(a.spend_3d || 0); }), leads: d3.sum(rest, function (a) { return +a.leads; }), other: true }]);
+    var max = d3.max(shown, function (a) { return Math.max(+a.spend / tot, has3 ? +(a.spend_3d || 0) / tot3 : 0); }) || 1;
+    shown.forEach(function (a) {
+      var row = document.createElement('div'); row.className = 'wr-sb';
+      var nm = document.createElement('div'); nm.className = 'wr-sb-name'; nm.textContent = a.ad;
+      var meta = document.createElement('span'); meta.className = 'wr-sb-meta';
+      var l = +a.leads || 0;
+      meta.textContent = F.r0(+a.spend) + ' spent · ' + F.int(l) + (l === 1 ? ' lead' : ' leads') + (l ? ' · ' + F.r0(+a.spend / l) + ' per lead' : '');
+      nm.appendChild(meta);
+      var bars = document.createElement('div'); bars.className = 'wr-sb-bars';
+      [[+a.spend / tot, C[0], 'Campaign to date'], has3 ? [+(a.spend_3d || 0) / tot3, C[1], 'Last 3 days'] : null].forEach(function (b) {
+        if (!b) return;
+        var br = document.createElement('div'); br.className = 'wr-sb-row'; br.title = b[2];
+        var tr = document.createElement('div'); tr.className = 'wr-sb-track';
+        var fl = document.createElement('div'); fl.className = 'wr-sb-fill'; fl.style.width = (b[0] / max * 100) + '%'; fl.style.background = b[1];
+        tr.appendChild(fl);
+        var v = document.createElement('span'); v.className = 'wr-sb-val'; v.textContent = F.pct0(b[0] * 100);
+        br.setAttribute('aria-label', a.ad + ', ' + b[2] + ': ' + F.pct0(b[0] * 100) + ' of spend');
+        br.appendChild(tr); br.appendChild(v); bars.appendChild(br);
+      });
+      row.appendChild(nm); row.appendChild(bars); box.appendChild(row);
     });
   }
 
