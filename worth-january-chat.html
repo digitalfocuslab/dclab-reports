@@ -66,6 +66,13 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
 .wr-sb-fill{height:100%;border-radius:5px}
 .wr-sb-val{width:42px;text-align:right}
 .wr-proj-hi td:first-child{font-weight:700}
+.wr-adscroll{max-height:560px;overflow:auto}
+.wr-adtable thead th{position:sticky;top:0;background:var(--panel);z-index:1;box-shadow:inset 0 -1px 0 var(--line)}
+.wr-adtable td{vertical-align:middle}
+.wr-adtable td:first-child{min-width:200px}
+.wr-th-bars,.wr-adtable td.wr-td-bars{text-align:left;min-width:180px;width:30%}
+.wr-adtable .wr-sb-bars{min-width:170px}
+@media (max-width:600px){.wr-adtable td:first-child{min-width:150px}.wr-th-bars,.wr-adtable td.wr-td-bars{min-width:130px}.wr-adtable .wr-sb-bars{min-width:120px}}
 @media (max-width:600px){.wr-sb{grid-template-columns:1fr}}
 @media (max-width:600px){.wr-kpis{grid-template-columns:1fr 1fr}.wr-title{font-size:28px}.wr-logo-worth{height:52px}}
 @media print{body{background:#fff}.wr-brand,.wr-brand-strip,.wr-meter-fill,.wr-kpis .wr-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -138,25 +145,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
     </div>
   </section>
 
-  <section id="spend-split">
-    <h2 class="wr-h2">Where Meta is putting the budget</h2>
-    <p class="wr-cap">Meta's delivery system moves spend towards the ads it expects to perform best. Each ad's share of spend for the whole campaign, and for the last 3 days, shows where it is heading now.</p>
-    <div class="wr-card">
-      <div class="wr-legend" style="justify-content:flex-start;margin-bottom:10px">
-        <div><span class="wr-sw" style="background:#8D29B6"></span>Campaign to date</div>
-        <div><span class="wr-sw" style="background:#31CDCB"></span>Last 3 days</div>
-      </div>
-      <div id="spendbars"></div>
+  <section id="ads">
+    <h2 class="wr-h2">All ads by budget</h2>
+    <p class="wr-cap">Meta's delivery system moves spend towards the ads it expects to perform best. The bars compare each ad's share of spend for the whole campaign with its share over the last 3 days, which shows where the budget is heading now. <span id="ads-count"></span></p>
+    <div class="wr-legend" style="justify-content:flex-start;margin-bottom:8px">
+      <div><span class="wr-sw" style="background:#8D29B6"></span>Campaign to date</div>
+      <div><span class="wr-sw" style="background:#31CDCB"></span>Last 3 days</div>
     </div>
-  </section>
-
-  <section>
-    <h2 class="wr-h2">Top 3 ads by budget</h2>
-    <p class="wr-cap">The three ads Meta has put the most spend behind, and the share of their form leads who bank with Discovery.</p>
-    <div class="wr-tablewrap">
-      <table class="wr-table">
-        <thead><tr><th>Ad</th><th>Spent</th><th>Share of spend</th><th>Leads</th><th>Cost per lead</th><th>Discovery Bank clients</th></tr></thead>
-        <tbody id="topads"></tbody>
+    <div class="wr-tablewrap wr-adscroll" id="ads-wrap" tabindex="0" aria-label="All ads, scrollable">
+      <table class="wr-table wr-adtable">
+        <thead><tr><th>Ad</th><th class="wr-th-bars">Share of spend</th><th>Spent</th><th>Leads</th><th>Cost per lead</th><th>Discovery Bank clients</th></tr></thead>
+        <tbody id="adrows"></tbody>
       </table>
     </div>
   </section>
@@ -243,24 +242,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
     draw();
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 150); });
 
-    var total = d3.sum(ads, function (a) { return +a.spend; });
-    var top = ads.slice().sort(function (a, b) { return b.spend - a.spend; }).slice(0, 3);
-    var tb = document.getElementById('topads');
-    top.forEach(function (a, i) {
-      var q = adQuality.filter(function (x) { return x.ad === a.ad; })[0];
-      var l = +a.leads || 0;
-      var cells = [F.r0(+a.spend), total ? F.pct1(r(+a.spend / total * 100, 1)) : '—', F.int(l), l ? F.r2(r(+a.spend / l, 2)) : '—', q && +q.form_leads ? F.pct0(Math.round(+q.discovery_yes / +q.form_leads * 100)) : '—'];
-      var tr = document.createElement('tr');
-      var td = document.createElement('td');
-      var rk = document.createElement('span'); rk.className = 'wr-rank'; rk.textContent = (i + 1) + '.';
-      var nm = document.createElement('span'); nm.textContent = a.ad;
-      td.appendChild(rk); td.appendChild(nm); tr.appendChild(td);
-      cells.forEach(function (v) { var x = document.createElement('td'); x.textContent = v; tr.appendChild(x); });
-      tb.appendChild(tr);
-    });
-
     projection(c, daily, spend, leads, budget, end, asOf);
-    spendSplit(ads);
+    allAds(ads, adQuality);
   }
 
   function projection(c, daily, spend, leads, budget, end, asOf) {
@@ -284,36 +267,47 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
     });
   }
 
-  function spendSplit(ads) {
-    var box = document.getElementById('spendbars'); box.innerHTML = '';
+  function allAds(ads, adQuality) {
+    var tb = document.getElementById('adrows'); tb.innerHTML = '';
     var tot = d3.sum(ads, function (a) { return +a.spend; });
     var tot3 = d3.sum(ads, function (a) { return +(a.spend_3d || 0); });
     var has3 = tot3 > 0;
-    var shown = ads.filter(function (a) { return tot && (+a.spend / tot >= 0.01 || (has3 && +(a.spend_3d || 0) / tot3 >= 0.01)); })
-      .sort(function (a, b) { return b.spend - a.spend; }).slice(0, 8);
-    var rest = ads.filter(function (a) { return shown.indexOf(a) < 0; });
-    if (rest.length) shown = shown.concat([{ ad: 'Other ads (' + rest.length + ')', spend: d3.sum(rest, function (a) { return +a.spend; }), spend_3d: d3.sum(rest, function (a) { return +(a.spend_3d || 0); }), leads: d3.sum(rest, function (a) { return +a.leads; }), other: true }]);
-    var max = d3.max(shown, function (a) { return Math.max(+a.spend / tot, has3 ? +(a.spend_3d || 0) / tot3 : 0); }) || 1;
-    shown.forEach(function (a) {
-      var row = document.createElement('div'); row.className = 'wr-sb';
-      var nm = document.createElement('div'); nm.className = 'wr-sb-name'; nm.textContent = a.ad;
-      var meta = document.createElement('span'); meta.className = 'wr-sb-meta';
+    var list = ads.slice().sort(function (a, b) { return b.spend - a.spend; });
+    var max = d3.max(list, function (a) { return Math.max(tot ? +a.spend / tot : 0, has3 ? +(a.spend_3d || 0) / tot3 : 0); }) || 1;
+    document.getElementById('ads-count').textContent = list.length > 10 ? 'All ' + list.length + ' ads, highest spend first. Scroll the table to see the rest.' : 'All ' + list.length + ' ads, highest spend first.';
+    list.forEach(function (a, i) {
+      var q = adQuality.filter(function (x) { return x.ad === a.ad; })[0];
       var l = +a.leads || 0;
-      meta.textContent = F.r0(+a.spend) + ' spent · ' + F.int(l) + (l === 1 ? ' lead' : ' leads') + (l ? ' · ' + F.r0(+a.spend / l) + ' per lead' : '');
-      nm.appendChild(meta);
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      var rk = document.createElement('span'); rk.className = 'wr-rank'; rk.textContent = (i + 1) + '.';
+      var nm = document.createElement('span'); nm.textContent = a.ad;
+      td.appendChild(rk); td.appendChild(nm); tr.appendChild(td);
+      var tdb = document.createElement('td'); tdb.className = 'wr-td-bars';
       var bars = document.createElement('div'); bars.className = 'wr-sb-bars';
-      [[+a.spend / tot, C[0], 'Campaign to date'], has3 ? [+(a.spend_3d || 0) / tot3, C[1], 'Last 3 days'] : null].forEach(function (b) {
+      [[tot ? +a.spend / tot : 0, C[0], 'Campaign to date'], has3 ? [+(a.spend_3d || 0) / tot3, C[1], 'Last 3 days'] : null].forEach(function (b) {
         if (!b) return;
         var br = document.createElement('div'); br.className = 'wr-sb-row'; br.title = b[2];
-        var tr = document.createElement('div'); tr.className = 'wr-sb-track';
+        var trk = document.createElement('div'); trk.className = 'wr-sb-track';
         var fl = document.createElement('div'); fl.className = 'wr-sb-fill'; fl.style.width = (b[0] / max * 100) + '%'; fl.style.background = b[1];
-        tr.appendChild(fl);
-        var v = document.createElement('span'); v.className = 'wr-sb-val'; v.textContent = F.pct0(b[0] * 100);
-        br.setAttribute('aria-label', a.ad + ', ' + b[2] + ': ' + F.pct0(b[0] * 100) + ' of spend');
-        br.appendChild(tr); br.appendChild(v); bars.appendChild(br);
+        trk.appendChild(fl);
+        var pv = b[0] > 0 && b[0] < 0.005 ? '<1%' : F.pct0(b[0] * 100);
+        var v = document.createElement('span'); v.className = 'wr-sb-val'; v.textContent = pv;
+        br.setAttribute('aria-label', b[2] + ': ' + pv + ' of spend');
+        br.appendChild(trk); br.appendChild(v); bars.appendChild(br);
       });
-      row.appendChild(nm); row.appendChild(bars); box.appendChild(row);
+      tdb.appendChild(bars); tr.appendChild(tdb);
+      var cells = [F.r0(+a.spend), F.int(l), l ? F.r2(r(+a.spend / l, 2)) : '—', q && +q.form_leads ? F.pct0(Math.round(+q.discovery_yes / +q.form_leads * 100)) : '—'];
+      cells.forEach(function (v) { var x = document.createElement('td'); x.textContent = v; tr.appendChild(x); });
+      tb.appendChild(tr);
     });
+    // show the header plus 10 rows, scroll for the rest
+    var wrap = document.getElementById('ads-wrap'), rows = tb.querySelectorAll('tr');
+    if (rows.length > 10) {
+      var h = wrap.querySelector('thead').offsetHeight;
+      for (var k = 0; k < 10; k++) h += rows[k].offsetHeight;
+      wrap.style.maxHeight = (h + 2) + 'px';
+    } else wrap.style.maxHeight = 'none';
   }
 
   function trend(el, rows, key, kind, fmt, todayStr) {

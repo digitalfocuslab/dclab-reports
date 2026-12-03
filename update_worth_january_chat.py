@@ -119,7 +119,7 @@ form_by_ad = Counter(r.get("ad_name") for r in leads)
 no_by_ad = Counter(r.get("ad_name") for r in leads if str(r.get("do_you_have_a_discovery_bank_account", "")).lower() == "no")
 
 ad_quality = [{"ad": a["ad"], "form_leads": form_by_ad.get(a["ad"], 0),
-               "discovery_yes": form_by_ad.get(a["ad"], 0) - no_by_ad.get(a["ad"], 0)} for a in ads[:3]]
+               "discovery_yes": form_by_ad.get(a["ad"], 0) - no_by_ad.get(a["ad"], 0)} for a in ads]
 answers = [
     {"question": "Discovery Bank account", "answer": "Yes", "leads": total - no},
     {"question": "Discovery Bank account", "answer": "No", "leads": no},
