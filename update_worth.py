@@ -34,11 +34,11 @@ if today > STOP_AFTER:
 date_to = min(today, END)
 
 
-def windsor(connector, fields, account):
+def windsor(connector, fields, account, date_from=START):
     params = {
         "api_key": KEY,
         "fields": ",".join(fields),
-        "date_from": START,
+        "date_from": date_from,
         "date_to": date_to,
         "select_accounts": account,
         # Make Windsor re-fetch the last 3 days from Meta instead of serving its cached copy
@@ -65,6 +65,10 @@ def num(v):
 totals = windsor("facebook", ["campaign", "spend", "impressions", "reach", "frequency", "clicks", "actions_lead", "campaign_lifetime_budget"], AD_ACCOUNT)
 by_day = windsor("facebook", ["campaign", "date", "spend", "impressions", "clicks", "actions_lead"], AD_ACCOUNT)
 by_ad = windsor("facebook", ["campaign", "ad_name", "spend", "impressions", "clicks", "actions_lead"], AD_ACCOUNT)
+# Same by ad for the last 3 days (today and the 2 days before), to show where Meta is moving spend now
+from_3d = max(START, (now - timedelta(days=2)).strftime("%Y-%m-%d"))
+by_ad_3d = windsor("facebook", ["campaign", "ad_name", "spend", "actions_lead"], AD_ACCOUNT, from_3d)
+recent = {r["ad_name"]: r for r in by_ad_3d}
 # Instant Form leads (campaign filter also drops Meta's test lead)
 leads = windsor("facebook_leads", ["campaign", "id", "ad_name", "which_course_would_you_like", "do_you_have_a_discovery_bank_account"], LEAD_PAGE)
 
@@ -99,7 +103,9 @@ while d.strftime("%Y-%m-%d") <= date_to:
 
 ads = sorted(
     [{"ad": r["ad_name"], "spend": round(num(r.get("spend")), 2), "impressions": int(num(r.get("impressions"))),
-      "clicks": int(num(r.get("clicks"))), "leads": int(num(r.get("actions_lead")))} for r in by_ad if num(r.get("spend")) > 0],
+      "clicks": int(num(r.get("clicks"))), "leads": int(num(r.get("actions_lead"))),
+      "spend_3d": round(num(recent.get(r["ad_name"], {}).get("spend")), 2),
+      "leads_3d": int(num(recent.get(r["ad_name"], {}).get("actions_lead")))} for r in by_ad if num(r.get("spend")) > 0],
     key=lambda a: -a["spend"])
 
 seen = {}
