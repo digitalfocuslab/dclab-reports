@@ -1,21 +1,21 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 9414.5,
-  "impressions": 92423,
-  "clicks": 1939,
+  "spend": 9414.58,
+  "impressions": 92425,
+  "clicks": 1940,
   "leads": 204,
-  "spend_3d": 2406.84,
-  "leads_3d": 72
+  "spend_3d": 574.01,
+  "leads_3d": 18
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 5624.61,
-  "impressions": 65026,
+  "spend": 5626.09,
+  "impressions": 65053,
   "clicks": 1263,
   "leads": 142,
-  "spend_3d": 5190.09,
-  "leads_3d": 132
+  "spend_3d": 4919.64,
+  "leads_3d": 118
  },
  {
   "ad": "Static_WC_Better than the paper hat",
@@ -23,8 +23,8 @@
   "impressions": 17709,
   "clicks": 501,
   "leads": 65,
-  "spend_3d": 508.01,
-  "leads_3d": 15
+  "spend_3d": 34.38,
+  "leads_3d": 4
  },
  {
   "ad": "Static_WC_Save me some",
@@ -32,7 +32,7 @@
   "impressions": 1305,
   "clicks": 53,
   "leads": 7,
-  "spend_3d": 34.77,
+  "spend_3d": 1.23,
   "leads_3d": 1
  },
  {
@@ -41,7 +41,7 @@
   "impressions": 1061,
   "clicks": 27,
   "leads": 2,
-  "spend_3d": 32.29,
+  "spend_3d": 16.34,
   "leads_3d": 1
  },
  {
@@ -50,7 +50,7 @@
   "impressions": 668,
   "clicks": 15,
   "leads": 0,
-  "spend_3d": 2.96,
+  "spend_3d": 1.5,
   "leads_3d": 0
  },
  {
@@ -59,7 +59,7 @@
   "impressions": 220,
   "clicks": 6,
   "leads": 2,
-  "spend_3d": 14.53,
+  "spend_3d": 10.59,
   "leads_3d": 1
  },
  {
@@ -68,7 +68,7 @@
   "impressions": 276,
   "clicks": 3,
   "leads": 0,
-  "spend_3d": 0.72,
+  "spend_3d": 0.14,
   "leads_3d": 0
  },
  {
@@ -77,7 +77,7 @@
   "impressions": 436,
   "clicks": 8,
   "leads": 1,
-  "spend_3d": 20.16,
+  "spend_3d": 3.0,
   "leads_3d": 0
  },
  {
@@ -86,7 +86,7 @@
   "impressions": 261,
   "clicks": 5,
   "leads": 0,
-  "spend_3d": 3.03,
+  "spend_3d": 2.26,
   "leads_3d": 0
  },
  {
@@ -95,7 +95,7 @@
   "impressions": 290,
   "clicks": 3,
   "leads": 1,
-  "spend_3d": 9.47,
+  "spend_3d": 3.23,
   "leads_3d": 0
  },
  {
@@ -104,7 +104,7 @@
   "impressions": 215,
   "clicks": 4,
   "leads": 1,
-  "spend_3d": 21.49,
+  "spend_3d": 4.48,
   "leads_3d": 0
  },
  {
@@ -122,7 +122,7 @@
   "impressions": 89,
   "clicks": 4,
   "leads": 0,
-  "spend_3d": 5.3,
+  "spend_3d": 3.13,
   "leads_3d": 0
  },
  {
@@ -131,7 +131,7 @@
   "impressions": 107,
   "clicks": 4,
   "leads": 1,
-  "spend_3d": 2.67,
+  "spend_3d": 0.26,
   "leads_3d": 0
  },
  {
@@ -140,7 +140,7 @@
   "impressions": 62,
   "clicks": 1,
   "leads": 0,
-  "spend_3d": 5.59,
+  "spend_3d": 4.5,
   "leads_3d": 0
  },
  {
@@ -167,7 +167,7 @@
   "impressions": 34,
   "clicks": 1,
   "leads": 0,
-  "spend_3d": 0.26,
+  "spend_3d": 0.14,
   "leads_3d": 0
  },
  {
@@ -176,7 +176,7 @@
   "impressions": 31,
   "clicks": 0,
   "leads": 0,
-  "spend_3d": 1.39,
+  "spend_3d": 0.36,
   "leads_3d": 0
  }
 ]
