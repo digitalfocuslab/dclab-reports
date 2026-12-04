@@ -1,29 +1,29 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 9321.58,
-  "impressions": 91250,
-  "clicks": 1910,
-  "leads": 199,
-  "spend_3d": 2313.92,
-  "leads_3d": 67
+  "spend": 9345.35,
+  "impressions": 91573,
+  "clicks": 1917,
+  "leads": 200,
+  "spend_3d": 2337.69,
+  "leads_3d": 68
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 5281.89,
-  "impressions": 61112,
-  "clicks": 1194,
-  "leads": 133,
-  "spend_3d": 4847.37,
-  "leads_3d": 123
+  "spend": 5475.45,
+  "impressions": 63263,
+  "clicks": 1231,
+  "leads": 136,
+  "spend_3d": 5040.93,
+  "leads_3d": 126
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 3697.23,
-  "impressions": 17670,
+  "spend": 3697.62,
+  "impressions": 17674,
   "clicks": 498,
   "leads": 64,
-  "spend_3d": 503.42,
+  "spend_3d": 503.81,
   "leads_3d": 14
  },
  {
@@ -46,20 +46,20 @@
  },
  {
   "ad": "Static_Back to School_1",
-  "spend": 108.85,
-  "impressions": 665,
+  "spend": 108.88,
+  "impressions": 666,
   "clicks": 15,
   "leads": 0,
-  "spend_3d": 2.45,
+  "spend_3d": 2.48,
   "leads_3d": 0
  },
  {
   "ad": "Video_Back to School",
-  "spend": 75.65,
-  "impressions": 219,
+  "spend": 75.86,
+  "impressions": 220,
   "clicks": 6,
   "leads": 2,
-  "spend_3d": 14.32,
+  "spend_3d": 14.53,
   "leads_3d": 1
  },
  {
@@ -73,11 +73,11 @@
  },
  {
   "ad": "Carousel_Statement",
-  "spend": 57.99,
-  "impressions": 418,
+  "spend": 58.09,
+  "impressions": 419,
   "clicks": 8,
   "leads": 1,
-  "spend_3d": 18.18,
+  "spend_3d": 18.28,
   "leads_3d": 0
  },
  {
@@ -100,11 +100,11 @@
  },
  {
   "ad": "Carousel_Debit Order",
-  "spend": 34.86,
-  "impressions": 214,
+  "spend": 34.97,
+  "impressions": 215,
   "clicks": 4,
   "leads": 1,
-  "spend_3d": 21.38,
+  "spend_3d": 21.49,
   "leads_3d": 0
  },
  {
@@ -145,11 +145,11 @@
  },
  {
   "ad": "Carousel_Medical Aid",
-  "spend": 12.62,
-  "impressions": 76,
+  "spend": 12.69,
+  "impressions": 77,
   "clicks": 3,
   "leads": 1,
-  "spend_3d": 7.85,
+  "spend_3d": 7.92,
   "leads_3d": 1
  },
  {
