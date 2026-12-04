@@ -1,0 +1,62 @@
+[
+ {
+  "since": "2026-12-02",
+  "stages": [
+   {
+    "key": "raw_contact",
+    "label": "Raw Contact",
+    "count": 127
+   },
+   {
+    "key": "general",
+    "label": "General",
+    "count": 127
+   }
+  ],
+  "ads": [
+   {
+    "ad": "Static_WC_The December receipt",
+    "leads": 110,
+    "raw_contact": 97,
+    "general": 97
+   },
+   {
+    "ad": "Static_WC_January has already spent your salary",
+    "leads": 64,
+    "raw_contact": 19,
+    "general": 19
+   },
+   {
+    "ad": "Static_WC_Better than the paper hat",
+    "leads": 13,
+    "raw_contact": 7,
+    "general": 7
+   },
+   {
+    "ad": "Video_Debit Order",
+    "leads": 1,
+    "raw_contact": 1,
+    "general": 1
+   },
+   {
+    "ad": "Video_Back to School",
+    "leads": 1,
+    "raw_contact": 1,
+    "general": 1
+   },
+   {
+    "ad": "Static_WC_Save me some",
+    "leads": 1,
+    "raw_contact": 1,
+    "general": 1
+   },
+   {
+    "ad": "Carousel_Medical Aid",
+    "leads": 1,
+    "raw_contact": 1,
+    "general": 1
+   }
+  ],
+  "leads_since": 191
+ }
+]
