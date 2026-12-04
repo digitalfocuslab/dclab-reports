@@ -5,26 +5,26 @@
    {
     "key": "raw_contact",
     "label": "Raw Contact",
-    "count": 136
+    "count": 144
    },
    {
     "key": "general",
     "label": "General",
-    "count": 136
+    "count": 144
    }
   ],
   "ads": [
    {
     "ad": "Static_WC_The December receipt",
-    "leads": 117,
-    "raw_contact": 105,
-    "general": 105
+    "leads": 122,
+    "raw_contact": 110,
+    "general": 110
    },
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 64,
-    "raw_contact": 19,
-    "general": 19
+    "leads": 67,
+    "raw_contact": 22,
+    "general": 22
    },
    {
     "ad": "Static_WC_Better than the paper hat",
@@ -57,6 +57,6 @@
     "general": 1
    }
   ],
-  "leads_since": 199
+  "leads_since": 207
  }
 ]
