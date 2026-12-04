@@ -1,29 +1,29 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 9224.56,
-  "impressions": 89676,
-  "clicks": 1885,
+  "spend": 9261.66,
+  "impressions": 90287,
+  "clicks": 1894,
   "leads": 196,
-  "spend_3d": 2216.9,
+  "spend_3d": 2254.0,
   "leads_3d": 64
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 4771.32,
-  "impressions": 54108,
-  "clicks": 1057,
-  "leads": 122,
-  "spend_3d": 4336.8,
-  "leads_3d": 112
+  "spend": 4875.76,
+  "impressions": 55647,
+  "clicks": 1097,
+  "leads": 127,
+  "spend_3d": 4441.24,
+  "leads_3d": 117
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 3694.97,
-  "impressions": 17647,
+  "spend": 3695.22,
+  "impressions": 17652,
   "clicks": 498,
-  "leads": 63,
-  "spend_3d": 501.16,
+  "leads": 64,
+  "spend_3d": 501.41,
   "leads_3d": 14
  },
  {
@@ -46,20 +46,20 @@
  },
  {
   "ad": "Static_Back to School_1",
-  "spend": 108.5,
-  "impressions": 661,
+  "spend": 108.77,
+  "impressions": 663,
   "clicks": 15,
   "leads": 0,
-  "spend_3d": 2.1,
+  "spend_3d": 2.37,
   "leads_3d": 0
  },
  {
   "ad": "Video_Back to School",
-  "spend": 72.01,
-  "impressions": 207,
+  "spend": 72.04,
+  "impressions": 208,
   "clicks": 5,
   "leads": 2,
-  "spend_3d": 10.68,
+  "spend_3d": 10.71,
   "leads_3d": 1
  },
  {
