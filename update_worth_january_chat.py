@@ -1,7 +1,7 @@
 """Refresh the data behind the Worth "January has entered the chat" report.
 
 Started every hour by cron-job.org (GitHub schedule as backup). Pulls Meta Ads and Instant Form data
-from Windsor.ai and rewrites the five worth-january-chat-*.json files the page reads.
+from Windsor.ai and rewrites the worth-january-chat-*.json files the page reads.
 Needs the repository secret WINDSOR_API_KEY. Uses no Claude usage.
 """
 import json
@@ -21,6 +21,10 @@ START_TS = "2026-11-27T00:00:00+02:00"
 END_TS = "2026-12-13T23:00:00+02:00"
 STOP_AFTER = "2026-12-14"            # no more updates after the campaign has ended
 SAST = timezone(timedelta(hours=2))
+# Lead stages Worth's Zoho CRM sends back to Meta (Conversions API). Meta ties each one to the ad
+# that brought the lead in. Add a stage here once it starts arriving: (Windsor event key, label).
+CRM_START = "2026-12-02"             # first day CRM events reached Meta
+CRM_STAGES = [("raw_contact", "Raw Contact"), ("general", "General")]
 
 KEY = os.environ.get("WINDSOR_API_KEY", "").strip()
 if not KEY:
@@ -71,6 +75,21 @@ by_ad_3d = windsor("facebook", ["campaign", "ad_name", "spend", "actions_lead"],
 recent = {r["ad_name"]: r for r in by_ad_3d}
 # Instant Form leads (campaign filter also drops Meta's test lead)
 leads = windsor("facebook_leads", ["campaign", "id", "ad_name", "which_course_would_you_like", "do_you_have_a_discovery_bank_account"], LEAD_PAGE)
+
+# CRM lead stages by ad since the CRM link went live. Optional: a failure here never blocks the update.
+crm = {"since": CRM_START, "stages": [], "ads": [], "leads_since": 0}
+try:
+    stage_fields = ["conversions_offsite_conversion_fb_pixel_custom_" + k for k, _ in CRM_STAGES]
+    crm_rows = windsor("facebook", ["campaign", "ad_name", "actions_lead"] + stage_fields, AD_ACCOUNT, CRM_START)
+    crm["leads_since"] = int(sum(num(r.get("actions_lead")) for r in crm_rows))
+    crm["stages"] = [{"key": k, "label": lab, "count": int(sum(num(r.get(f)) for r in crm_rows))}
+                     for (k, lab), f in zip(CRM_STAGES, stage_fields)]
+    crm["ads"] = sorted([dict({"ad": r["ad_name"], "leads": int(num(r.get("actions_lead")))},
+                              **{k: int(num(r.get(f))) for (k, _), f in zip(CRM_STAGES, stage_fields)})
+                         for r in crm_rows if num(r.get("actions_lead")) or any(num(r.get(f)) for f in stage_fields)],
+                        key=lambda a: -a["leads"])
+except Exception as e:  # keep the rest of the report updating
+    print("CRM stages skipped:", e)
 
 if not totals or not by_day or not by_ad:
     sys.exit("Windsor returned no Meta Ads rows; keeping the previous data.")
@@ -133,7 +152,7 @@ if abs(sum(x["spend"] for x in daily) - campaign[0]["spend"]) > 5:
 if total == 0 and campaign[0]["leads"] > 0:
     sys.exit("No form leads came back; keeping the previous data.")
 
-for name, data in [("campaign", campaign), ("daily", daily), ("ads", ads), ("ad_quality", ad_quality), ("answers", answers)]:
+for name, data in [("campaign", campaign), ("daily", daily), ("ads", ads), ("ad_quality", ad_quality), ("answers", answers), ("crm", [crm])]:
     with open("worth-january-chat-" + name + ".json", "w") as f:
         json.dump(data, f, indent=1)
 print("Updated: %d Meta leads, R%.2f spent, %d form leads (%d no Discovery Bank)." % (campaign[0]["leads"], campaign[0]["spend"], total, no))

@@ -67,6 +67,15 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
 .wr-sb-val{width:42px;text-align:right}
 .wr-proj-hi td:first-child{font-weight:700}
 .wr-adscroll{max-height:560px;overflow:auto}
+.wr-crm-stages{display:grid;gap:10px;margin:4px 0 16px}
+.wr-crm-stage{display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:12px;font-size:14px}
+.wr-crm-stage .wr-sb-track{height:14px;border-radius:7px}
+.wr-crm-stage .wr-sb-fill{border-radius:7px}
+.wr-crm-stage b{font-variant-numeric:tabular-nums}
+.wr-crm-n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.wr-crmscroll{max-height:340px;overflow:auto}
+.wr-crmscroll thead th{position:sticky;top:0;background:var(--panel);z-index:1;box-shadow:inset 0 -1px 0 var(--line)}
+@media (max-width:600px){.wr-crm-stage{grid-template-columns:1fr 90px}.wr-crm-stage .wr-sb-track{grid-column:1 / -1;grid-row:2}}
 .wr-adtable thead th{position:sticky;top:0;background:var(--panel);z-index:1;box-shadow:inset 0 -1px 0 var(--line)}
 .wr-adtable td{vertical-align:middle}
 .wr-adtable td:first-child{min-width:200px}
@@ -158,6 +167,15 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
     </div>
   </section>
 
+  <section id="crm" hidden>
+    <h2 class="wr-h2">Lead stages in Worth's CRM</h2>
+    <p class="wr-cap">Worth's CRM sends each lead's stage back to Meta, and Meta matches it to the ad that brought the lead in. The link went live on <span id="crm-since"></span>, so leads before that are not included. New stages will appear here as Worth's team moves leads along.</p>
+    <div class="wr-crm-stages" id="crm-stages"></div>
+    <div class="wr-tablewrap wr-crmscroll">
+      <table class="wr-table" id="crm-table"><thead></thead><tbody></tbody></table>
+    </div>
+  </section>
+
   <section id="ads">
     <h2 class="wr-h2">All ads by budget</h2>
     <p class="wr-cap">Meta's delivery system moves spend towards the ads it expects to perform best. The bars compare each ad's share of spend for the whole campaign with its share over the last 3 days, which shows where the budget is heading now. <span id="ads-count"></span></p>
@@ -175,7 +193,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
 
   <details class="wr-foot">
     <summary>How these numbers are worked out</summary>
-    <p>Leads, spend, reach and clicks come from Meta Ads for the "January has entered the chat" campaign. The form answers come from the Instant Form itself, so the form total can differ slightly from Meta's lead count. Meta's test lead is left out. Cost per lead is amount spent divided by Meta leads. Click-through rate is clicks divided by impressions. Today's figures are partial and the page updates about every hour. The projection assumes Meta spends the full R50,000 budget by 13 December.</p>
+    <p>Leads, spend, reach and clicks come from Meta Ads for the "January has entered the chat" campaign. The form answers come from the Instant Form itself, so the form total can differ slightly from Meta's lead count. Meta's test lead is left out. CRM lead stages come from Worth's CRM through Meta, counted on the day Meta received them. Cost per lead is amount spent divided by Meta leads. Click-through rate is clicks divided by impressions. Today's figures are partial and the page updates about every hour. The projection assumes Meta spends the full R50,000 budget by 13 December.</p>
   </details>
   <div class="wr-sign">
     <span>Prepared for Worth by <b>DC Lab</b>, the 'Action'cy that gets things done.</span>
@@ -202,7 +220,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
   var bust = '?v=' + Math.floor(Date.now() / 300000);
   var names = ['campaign', 'daily', 'ads', 'ad_quality', 'answers'];
   Promise.all(names.map(function (n) { return fetch('worth-january-chat-' + n + '.json' + bust, { cache: 'no-store' }).then(function (res) { if (!res.ok) throw new Error(n); return res.json(); }); }))
-    .then(function (all) { render(all[0], all[1], all[2], all[3], all[4]); })
+    .then(function (all) {
+      render(all[0], all[1], all[2], all[3], all[4]);
+      // CRM stages are optional: if the file is missing the section stays hidden
+      fetch('worth-january-chat-crm.json' + bust, { cache: 'no-store' }).then(function (res) { return res.ok ? res.json() : null; }).then(function (d) { if (d) crmStages(d[0]); }).catch(function () {});
+    })
     .catch(function () { document.querySelectorAll('.wr-chart,.wr-pie').forEach(function (el) { el.innerHTML = '<div class="wr-err">The latest figures could not load. Please refresh the page.</div>'; }); });
 
   function render(campaign, daily, ads, adQuality, answers) {
@@ -263,6 +285,37 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Helveti
       var cells = [row[0], '~' + F.r0(row[1]), '~' + F.int(more / daysLeft), '~' + F.int(round10(more)), '~' + F.int(round10(leads + more))];
       var tr = document.createElement('tr'); if (row[0] === 'Medium') tr.className = 'wr-proj-hi';
       cells.forEach(function (v) { var x = document.createElement('td'); x.textContent = v; tr.appendChild(x); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function crmStages(d) {
+    if (!d || !d.stages || !d.stages.length || !d3.sum(d.stages, function (s) { return s.count; })) return;
+    document.getElementById('crm').hidden = false;
+    document.getElementById('crm-since').textContent = d3.timeFormat('%-d %B')(new Date(d.since + 'T00:00:00'));
+    var base = +d.leads_since || 0;
+    var rows = [{ label: 'Meta leads since ' + d3.timeFormat('%-d %b')(new Date(d.since + 'T00:00:00')), count: base, base: true }].concat(d.stages);
+    var max = d3.max(rows, function (x) { return +x.count; }) || 1;
+    var box = document.getElementById('crm-stages'); box.innerHTML = '';
+    rows.forEach(function (s, i) {
+      var row = document.createElement('div'); row.className = 'wr-crm-stage';
+      var lab = document.createElement('b'); lab.textContent = s.label; row.appendChild(lab);
+      var trk = document.createElement('div'); trk.className = 'wr-sb-track';
+      var fl = document.createElement('div'); fl.className = 'wr-sb-fill'; fl.style.width = (s.count / max * 100) + '%'; fl.style.background = s.base ? C[0] : C[1];
+      trk.appendChild(fl); row.appendChild(trk);
+      var n = document.createElement('span'); n.className = 'wr-crm-n';
+      n.textContent = F.int(s.count) + (s.base || !base ? '' : ' (' + F.pct0(Math.round(s.count / base * 100)) + ')');
+      row.appendChild(n); box.appendChild(row);
+    });
+    var tbl = document.getElementById('crm-table');
+    tbl.tHead.innerHTML = '';
+    var hr = document.createElement('tr');
+    ['Ad', 'Meta leads'].concat(d.stages.map(function (s) { return s.label; })).forEach(function (h) { var th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });
+    tbl.tHead.appendChild(hr);
+    var tb = tbl.tBodies[0]; tb.innerHTML = '';
+    d.ads.forEach(function (a) {
+      var tr = document.createElement('tr');
+      [a.ad, F.int(a.leads)].concat(d.stages.map(function (s) { return F.int(+a[s.key] || 0); })).forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
       tb.appendChild(tr);
     });
   }
