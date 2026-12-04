@@ -6,8 +6,8 @@
  },
  {
   "ad": "Static_WC_The December receipt",
-  "form_leads": 110,
-  "discovery_yes": 81
+  "form_leads": 113,
+  "discovery_yes": 84
  },
  {
   "ad": "Static_WC_Better than the paper hat",
@@ -80,13 +80,13 @@
   "discovery_yes": 0
  },
  {
-  "ad": "Static_Debit Order_2",
-  "form_leads": 0,
+  "ad": "Carousel_Medical Aid",
+  "form_leads": 1,
   "discovery_yes": 0
  },
  {
-  "ad": "Carousel_Medical Aid",
-  "form_leads": 1,
+  "ad": "Static_Debit Order_2",
+  "form_leads": 0,
   "discovery_yes": 0
  },
  {
