@@ -1,29 +1,29 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 10367.76,
-  "impressions": 105200,
-  "clicks": 2189,
-  "leads": 228,
-  "spend_3d": 1527.19,
-  "leads_3d": 42
+  "spend": 10465.1,
+  "impressions": 106646,
+  "clicks": 2210,
+  "leads": 233,
+  "spend_3d": 1624.53,
+  "leads_3d": 47
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 6522.6,
-  "impressions": 73393,
-  "clicks": 1509,
-  "leads": 173,
-  "spend_3d": 5816.15,
-  "leads_3d": 149
+  "spend": 6613.82,
+  "impressions": 74432,
+  "clicks": 1530,
+  "leads": 176,
+  "spend_3d": 5907.37,
+  "leads_3d": 152
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 3766.55,
-  "impressions": 18124,
+  "spend": 3769.63,
+  "impressions": 18153,
   "clicks": 512,
   "leads": 68,
-  "spend_3d": 99.11,
+  "spend_3d": 102.19,
   "leads_3d": 7
  },
  {
@@ -46,11 +46,11 @@
  },
  {
   "ad": "Static_Back to School_1",
-  "spend": 110.98,
-  "impressions": 683,
+  "spend": 111.05,
+  "impressions": 685,
   "clicks": 15,
   "leads": 0,
-  "spend_3d": 3.12,
+  "spend_3d": 3.19,
   "leads_3d": 0
  },
  {
@@ -127,11 +127,11 @@
  },
  {
   "ad": "Carousel_Medical Aid",
-  "spend": 16.02,
-  "impressions": 113,
+  "spend": 16.17,
+  "impressions": 115,
   "clicks": 5,
   "leads": 1,
-  "spend_3d": 11.25,
+  "spend_3d": 11.4,
   "leads_3d": 1
  },
  {
@@ -163,20 +163,20 @@
  },
  {
   "ad": "Static_Medical Aid_1",
-  "spend": 6.56,
-  "impressions": 47,
+  "spend": 7.18,
+  "impressions": 55,
   "clicks": 1,
   "leads": 0,
-  "spend_3d": 1.12,
+  "spend_3d": 1.74,
   "leads_3d": 0
  },
  {
   "ad": "Carousel_Back to School",
-  "spend": 3.6,
-  "impressions": 38,
+  "spend": 3.64,
+  "impressions": 39,
   "clicks": 0,
   "leads": 0,
-  "spend_3d": 1.26,
+  "spend_3d": 1.3,
   "leads_3d": 0
  }
 ]
