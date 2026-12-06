@@ -1,18 +1,18 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "form_leads": 266,
-  "discovery_yes": 213
+  "form_leads": 270,
+  "discovery_yes": 217
  },
  {
   "ad": "Static_WC_The December receipt",
-  "form_leads": 197,
-  "discovery_yes": 155
+  "form_leads": 198,
+  "discovery_yes": 156
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "form_leads": 71,
-  "discovery_yes": 56
+  "form_leads": 72,
+  "discovery_yes": 57
  },
  {
   "ad": "Static_WC_Save me some",
@@ -75,14 +75,14 @@
   "discovery_yes": 0
  },
  {
-  "ad": "Video_Medical Aid",
-  "form_leads": 0,
-  "discovery_yes": 0
- },
- {
   "ad": "Video_Statement",
   "form_leads": 1,
   "discovery_yes": 1
+ },
+ {
+  "ad": "Video_Medical Aid",
+  "form_leads": 0,
+  "discovery_yes": 0
  },
  {
   "ad": "Static_Debit Order_2",
