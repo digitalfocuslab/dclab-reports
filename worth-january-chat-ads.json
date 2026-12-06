@@ -1,20 +1,20 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 10899.47,
-  "impressions": 112517,
+  "spend": 10902.9,
+  "impressions": 112537,
   "clicks": 2305,
   "leads": 243,
-  "spend_3d": 1747.01,
-  "leads_3d": 46
+  "spend_3d": 1761.77,
+  "leads_3d": 47
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 7260.74,
-  "impressions": 81621,
-  "clicks": 1666,
+  "spend": 7284.46,
+  "impressions": 81829,
+  "clicks": 1670,
   "leads": 191,
-  "spend_3d": 3573.01,
+  "spend_3d": 3622.68,
   "leads_3d": 87
  },
  {
@@ -23,7 +23,7 @@
   "impressions": 18246,
   "clicks": 516,
   "leads": 69,
-  "spend_3d": 94.53,
+  "spend_3d": 95.14,
   "leads_3d": 7
  },
  {
@@ -95,7 +95,7 @@
   "impressions": 297,
   "clicks": 3,
   "leads": 1,
-  "spend_3d": 2.76,
+  "spend_3d": 2.81,
   "leads_3d": 0
  },
  {
@@ -118,11 +118,11 @@
  },
  {
   "ad": "Carousel_Medical Aid",
-  "spend": 16.94,
-  "impressions": 130,
+  "spend": 16.97,
+  "impressions": 131,
   "clicks": 5,
   "leads": 1,
-  "spend_3d": 11.26,
+  "spend_3d": 11.29,
   "leads_3d": 1
  },
  {
@@ -149,7 +149,7 @@
   "impressions": 63,
   "clicks": 1,
   "leads": 0,
-  "spend_3d": 1.24,
+  "spend_3d": 1.27,
   "leads_3d": 0
  },
  {
