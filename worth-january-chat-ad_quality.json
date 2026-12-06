@@ -1,8 +1,8 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "form_leads": 249,
-  "discovery_yes": 199
+  "form_leads": 250,
+  "discovery_yes": 200
  },
  {
   "ad": "Static_WC_The December receipt",
@@ -70,14 +70,14 @@
   "discovery_yes": 0
  },
  {
-  "ad": "Video_Medical Aid",
-  "form_leads": 0,
-  "discovery_yes": 0
- },
- {
   "ad": "Static_Statement_2",
   "form_leads": 1,
   "discovery_yes": 1
+ },
+ {
+  "ad": "Video_Medical Aid",
+  "form_leads": 0,
+  "discovery_yes": 0
  },
  {
   "ad": "Video_Statement",
