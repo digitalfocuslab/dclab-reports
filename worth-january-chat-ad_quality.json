@@ -1,8 +1,8 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "form_leads": 312,
-  "discovery_yes": 254
+  "form_leads": 315,
+  "discovery_yes": 257
  },
  {
   "ad": "Static_WC_The December receipt",
@@ -35,14 +35,14 @@
   "discovery_yes": 0
  },
  {
-  "ad": "Static_Medical Aid_2",
-  "form_leads": 0,
-  "discovery_yes": 0
- },
- {
   "ad": "Static_Medical Aid_1",
   "form_leads": 1,
   "discovery_yes": 1
+ },
+ {
+  "ad": "Static_Medical Aid_2",
+  "form_leads": 0,
+  "discovery_yes": 0
  },
  {
   "ad": "Carousel_Statement",
@@ -65,14 +65,14 @@
   "discovery_yes": 0
  },
  {
-  "ad": "Static_Statement_1",
-  "form_leads": 0,
-  "discovery_yes": 0
- },
- {
   "ad": "Static_Statement_2",
   "form_leads": 1,
   "discovery_yes": 1
+ },
+ {
+  "ad": "Static_Statement_1",
+  "form_leads": 0,
+  "discovery_yes": 0
  },
  {
   "ad": "Video_Statement",
