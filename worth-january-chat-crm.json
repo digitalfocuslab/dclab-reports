@@ -5,20 +5,20 @@
    {
     "key": "raw_contact",
     "label": "Raw Contact",
-    "count": 351
+    "count": 354
    },
    {
     "key": "general",
     "label": "General",
-    "count": 351
+    "count": 354
    }
   ],
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 199,
-    "raw_contact": 146,
-    "general": 146
+    "leads": 202,
+    "raw_contact": 149,
+    "general": 149
    },
    {
     "ad": "Static_WC_The December receipt",
@@ -75,6 +75,6 @@
     "general": 1
    }
   ],
-  "leads_since": 426
+  "leads_since": 429
  }
 ]
