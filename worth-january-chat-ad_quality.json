@@ -40,12 +40,12 @@
   "discovery_yes": 0
  },
  {
-  "ad": "Carousel_Statement",
+  "ad": "Static_Medical Aid_1",
   "form_leads": 1,
   "discovery_yes": 1
  },
  {
-  "ad": "Static_Medical Aid_1",
+  "ad": "Carousel_Statement",
   "form_leads": 1,
   "discovery_yes": 1
  },
