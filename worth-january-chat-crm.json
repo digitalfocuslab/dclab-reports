@@ -5,26 +5,26 @@
    {
     "key": "raw_contact",
     "label": "Raw Contact",
-    "count": 367
+    "count": 376
    },
    {
     "key": "general",
     "label": "General",
-    "count": 367
+    "count": 376
    }
   ],
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 211,
-    "raw_contact": 157,
-    "general": 157
+    "leads": 216,
+    "raw_contact": 162,
+    "general": 162
    },
    {
     "ad": "Static_WC_The December receipt",
-    "leads": 195,
-    "raw_contact": 178,
-    "general": 178
+    "leads": 196,
+    "raw_contact": 179,
+    "general": 179
    },
    {
     "ad": "Static_WC_Better than the paper hat",
@@ -34,9 +34,9 @@
    },
    {
     "ad": "Carousel_Medical Aid",
-    "leads": 3,
-    "raw_contact": 3,
-    "general": 3
+    "leads": 5,
+    "raw_contact": 5,
+    "general": 5
    },
    {
     "ad": "Static_Medical Aid_1",
@@ -57,6 +57,12 @@
     "general": 2
    },
    {
+    "ad": "Static_Debit Order_1",
+    "leads": 1,
+    "raw_contact": 1,
+    "general": 1
+   },
+   {
     "ad": "Video_Statement",
     "leads": 1,
     "raw_contact": 1,
@@ -75,6 +81,6 @@
     "general": 1
    }
   ],
-  "leads_since": 444
+  "leads_since": 453
  }
 ]
