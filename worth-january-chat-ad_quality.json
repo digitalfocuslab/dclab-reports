@@ -6,8 +6,8 @@
  },
  {
   "ad": "Static_WC_The December receipt",
-  "form_leads": 203,
-  "discovery_yes": 161
+  "form_leads": 204,
+  "discovery_yes": 162
  },
  {
   "ad": "Static_WC_Better than the paper hat",
@@ -25,14 +25,14 @@
   "discovery_yes": 1
  },
  {
-  "ad": "Static_Back to School_1",
-  "form_leads": 0,
-  "discovery_yes": 0
- },
- {
   "ad": "Static_Medical Aid_1",
   "form_leads": 2,
   "discovery_yes": 2
+ },
+ {
+  "ad": "Static_Back to School_1",
+  "form_leads": 0,
+  "discovery_yes": 0
  },
  {
   "ad": "Video_Back to School",
@@ -70,6 +70,11 @@
   "discovery_yes": 1
  },
  {
+  "ad": "Carousel_Medical Aid",
+  "form_leads": 3,
+  "discovery_yes": 0
+ },
+ {
   "ad": "Static_Statement_1",
   "form_leads": 0,
   "discovery_yes": 0
@@ -78,11 +83,6 @@
   "ad": "Video_Statement",
   "form_leads": 1,
   "discovery_yes": 1
- },
- {
-  "ad": "Carousel_Medical Aid",
-  "form_leads": 3,
-  "discovery_yes": 0
  },
  {
   "ad": "Video_Medical Aid",
