@@ -1,29 +1,29 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 14564.43,
-  "impressions": 159769,
-  "clicks": 3207,
-  "leads": 322,
-  "spend_3d": 5148.95,
-  "leads_3d": 118
+  "spend": 14711.43,
+  "impressions": 161685,
+  "clicks": 3236,
+  "leads": 325,
+  "spend_3d": 5295.95,
+  "leads_3d": 121
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 8123.83,
-  "impressions": 89207,
-  "clicks": 1840,
+  "spend": 8127.14,
+  "impressions": 89265,
+  "clicks": 1841,
   "leads": 203,
-  "spend_3d": 2489.79,
+  "spend_3d": 2493.1,
   "leads_3d": 61
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 3949.08,
-  "impressions": 19291,
+  "spend": 3952.26,
+  "impressions": 19326,
   "clicks": 556,
   "leads": 76,
-  "spend_3d": 247.33,
+  "spend_3d": 250.44,
   "leads_3d": 11
  },
  {
@@ -55,11 +55,11 @@
  },
  {
   "ad": "Static_Medical Aid_1",
-  "spend": 89.15,
-  "impressions": 1256,
-  "clicks": 23,
+  "spend": 93.59,
+  "impressions": 1340,
+  "clicks": 25,
   "leads": 1,
-  "spend_3d": 83.57,
+  "spend_3d": 88.01,
   "leads_3d": 1
  },
  {
@@ -82,38 +82,38 @@
  },
  {
   "ad": "Carousel_Statement",
-  "spend": 66.39,
-  "impressions": 474,
+  "spend": 67.38,
+  "impressions": 481,
   "clicks": 9,
   "leads": 1,
-  "spend_3d": 6.42,
+  "spend_3d": 7.41,
   "leads_3d": 0
  },
  {
   "ad": "Static_Back to School_2",
-  "spend": 57.52,
-  "impressions": 283,
+  "spend": 57.55,
+  "impressions": 284,
   "clicks": 5,
   "leads": 0,
-  "spend_3d": 1.97,
-  "leads_3d": 0
- },
- {
-  "ad": "Static_Debit Order_1",
-  "spend": 43.39,
-  "impressions": 330,
-  "clicks": 4,
-  "leads": 1,
-  "spend_3d": 2.17,
+  "spend_3d": 2.0,
   "leads_3d": 0
  },
  {
   "ad": "Carousel_Debit Order",
-  "spend": 41.94,
-  "impressions": 273,
-  "clicks": 5,
+  "spend": 44.11,
+  "impressions": 298,
+  "clicks": 8,
+  "leads": 2,
+  "spend_3d": 9.14,
+  "leads_3d": 1
+ },
+ {
+  "ad": "Static_Debit Order_1",
+  "spend": 43.51,
+  "impressions": 332,
+  "clicks": 4,
   "leads": 1,
-  "spend_3d": 6.97,
+  "spend_3d": 2.29,
   "leads_3d": 0
  },
  {
@@ -145,11 +145,11 @@
  },
  {
   "ad": "Carousel_Medical Aid",
-  "spend": 19.73,
-  "impressions": 155,
+  "spend": 19.89,
+  "impressions": 158,
   "clicks": 6,
   "leads": 1,
-  "spend_3d": 6.67,
+  "spend_3d": 6.83,
   "leads_3d": 0
  },
  {
@@ -172,11 +172,11 @@
  },
  {
   "ad": "Carousel_Back to School",
-  "spend": 5.08,
-  "impressions": 55,
+  "spend": 5.17,
+  "impressions": 57,
   "clicks": 0,
   "leads": 0,
-  "spend_3d": 2.38,
+  "spend_3d": 2.47,
   "leads_3d": 0
  }
 ]
