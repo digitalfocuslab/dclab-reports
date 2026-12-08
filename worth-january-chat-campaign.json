@@ -3,14 +3,14 @@
   "campaign": "January has entered the chat",
   "start": "2026-11-27T00:00:00+02:00",
   "end": "2026-12-13T23:00:00+02:00",
-  "as_of": "2026-12-08T11:00:00+02:00",
-  "as_of_label": "8 Dec 2026, 11:00",
+  "as_of": "2026-12-08T12:00:00+02:00",
+  "as_of_label": "8 Dec 2026, 12:00",
   "lifetime_budget": 50000.0,
-  "spend": 30898.65,
-  "impressions": 309912,
-  "reach": 104483,
-  "frequency": 2.9661,
-  "clicks": 6437,
-  "leads": 691
+  "spend": 31043.85,
+  "impressions": 311802,
+  "reach": 104642,
+  "frequency": 2.9797,
+  "clicks": 6459,
+  "leads": 694
  }
 ]

@@ -16,7 +16,7 @@
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 235,
+    "leads": 237,
     "general": 176,
     "welcome_call": 0
    },
@@ -34,8 +34,14 @@
    },
    {
     "ad": "Carousel_Medical Aid",
-    "leads": 8,
+    "leads": 9,
     "general": 7,
+    "welcome_call": 0
+   },
+   {
+    "ad": "Static_Debit Order_1",
+    "leads": 3,
+    "general": 1,
     "welcome_call": 0
    },
    {
@@ -48,12 +54,6 @@
     "ad": "Carousel_Debit Order",
     "leads": 3,
     "general": 3,
-    "welcome_call": 0
-   },
-   {
-    "ad": "Static_Debit Order_1",
-    "leads": 2,
-    "general": 1,
     "welcome_call": 0
    },
    {
@@ -81,6 +81,6 @@
     "welcome_call": 0
    }
   ],
-  "leads_since": 487
+  "leads_since": 491
  }
 ]
