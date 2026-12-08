@@ -5,7 +5,7 @@
    {
     "key": "general",
     "label": "General",
-    "count": 396
+    "count": 411
    },
    {
     "key": "welcome_call",
@@ -16,32 +16,32 @@
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 237,
-    "general": 176,
+    "leads": 238,
+    "general": 180,
     "welcome_call": 0
    },
    {
     "ad": "Static_WC_The December receipt",
-    "leads": 204,
-    "general": 180,
+    "leads": 209,
+    "general": 186,
     "welcome_call": 1
    },
    {
     "ad": "Static_WC_Better than the paper hat",
-    "leads": 27,
+    "leads": 28,
     "general": 21,
     "welcome_call": 0
    },
    {
     "ad": "Carousel_Medical Aid",
     "leads": 9,
-    "general": 7,
+    "general": 9,
     "welcome_call": 0
    },
    {
     "ad": "Static_Debit Order_1",
     "leads": 3,
-    "general": 1,
+    "general": 3,
     "welcome_call": 0
    },
    {
@@ -63,6 +63,12 @@
     "welcome_call": 0
    },
    {
+    "ad": "Static_WC_Save me some",
+    "leads": 2,
+    "general": 2,
+    "welcome_call": 0
+   },
+   {
     "ad": "Video_Statement",
     "leads": 1,
     "general": 1,
@@ -73,14 +79,8 @@
     "leads": 1,
     "general": 1,
     "welcome_call": 0
-   },
-   {
-    "ad": "Static_WC_Save me some",
-    "leads": 1,
-    "general": 1,
-    "welcome_call": 0
    }
   ],
-  "leads_since": 491
+  "leads_since": 499
  }
 ]

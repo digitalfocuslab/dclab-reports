@@ -6,8 +6,8 @@
  },
  {
   "ad": "Static_WC_The December receipt",
-  "form_leads": 216,
-  "discovery_yes": 173
+  "form_leads": 219,
+  "discovery_yes": 176
  },
  {
   "ad": "Static_WC_Better than the paper hat",
@@ -16,8 +16,8 @@
  },
  {
   "ad": "Static_WC_Save me some",
-  "form_leads": 7,
-  "discovery_yes": 5
+  "form_leads": 8,
+  "discovery_yes": 6
  },
  {
   "ad": "Video_Debit Order",
@@ -60,24 +60,24 @@
   "discovery_yes": 0
  },
  {
-  "ad": "Static_Back to School_2",
-  "form_leads": 0,
-  "discovery_yes": 0
- },
- {
   "ad": "Carousel_Medical Aid",
   "form_leads": 9,
   "discovery_yes": 1
  },
  {
-  "ad": "Static_Statement_2",
-  "form_leads": 1,
-  "discovery_yes": 1
+  "ad": "Static_Back to School_2",
+  "form_leads": 0,
+  "discovery_yes": 0
  },
  {
   "ad": "Static_Statement_1",
   "form_leads": 0,
   "discovery_yes": 0
+ },
+ {
+  "ad": "Static_Statement_2",
+  "form_leads": 1,
+  "discovery_yes": 1
  },
  {
   "ad": "Video_Statement",
