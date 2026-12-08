@@ -1,28 +1,28 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 16672.21,
-  "impressions": 187066,
-  "clicks": 3677,
-  "leads": 369,
+  "spend": 16717.15,
+  "impressions": 187724,
+  "clicks": 3687,
+  "leads": 370,
   "spend_3d": 5772.01,
   "leads_3d": 127
  },
  {
   "ad": "Static_WC_The December receipt",
-  "spend": 8537.46,
-  "impressions": 93862,
-  "clicks": 1948,
-  "leads": 214,
+  "spend": 8551.3,
+  "impressions": 94094,
+  "clicks": 1952,
+  "leads": 216,
   "spend_3d": 1287.0,
   "leads_3d": 23
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "spend": 4046.73,
-  "impressions": 20041,
-  "clicks": 569,
-  "leads": 77,
+  "spend": 4053.26,
+  "impressions": 20072,
+  "clicks": 573,
+  "leads": 78,
   "spend_3d": 264.3,
   "leads_3d": 8
  },
@@ -46,9 +46,9 @@
  },
  {
   "ad": "Static_Medical Aid_1",
-  "spend": 181.25,
-  "impressions": 2743,
-  "clicks": 50,
+  "spend": 187.35,
+  "impressions": 2838,
+  "clicks": 51,
   "leads": 3,
   "spend_3d": 173.35,
   "leads_3d": 3
@@ -64,18 +64,18 @@
  },
  {
   "ad": "Static_Debit Order_1",
-  "spend": 107.46,
-  "impressions": 1341,
+  "spend": 110.73,
+  "impressions": 1414,
   "clicks": 23,
-  "leads": 3,
+  "leads": 4,
   "spend_3d": 65.83,
   "leads_3d": 2
  },
  {
   "ad": "Carousel_Debit Order",
-  "spend": 99.16,
-  "impressions": 934,
-  "clicks": 19,
+  "spend": 101.9,
+  "impressions": 977,
+  "clicks": 20,
   "leads": 4,
   "spend_3d": 62.44,
   "leads_3d": 3
@@ -118,8 +118,8 @@
  },
  {
   "ad": "Carousel_Medical Aid",
-  "spend": 55.4,
-  "impressions": 411,
+  "spend": 56.64,
+  "impressions": 427,
   "clicks": 21,
   "leads": 9,
   "spend_3d": 38.43,
@@ -127,8 +127,8 @@
  },
  {
   "ad": "Static_Statement_2",
-  "spend": 27.66,
-  "impressions": 241,
+  "spend": 27.74,
+  "impressions": 243,
   "clicks": 9,
   "leads": 1,
   "spend_3d": 11.77,
@@ -145,8 +145,8 @@
  },
  {
   "ad": "Video_Statement",
-  "spend": 23.29,
-  "impressions": 113,
+  "spend": 23.42,
+  "impressions": 114,
   "clicks": 5,
   "leads": 1,
   "spend_3d": 8.05,
