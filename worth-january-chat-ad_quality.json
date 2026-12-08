@@ -1,13 +1,13 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "form_leads": 365,
-  "discovery_yes": 300
+  "form_leads": 366,
+  "discovery_yes": 301
  },
  {
   "ad": "Static_WC_The December receipt",
-  "form_leads": 210,
-  "discovery_yes": 168
+  "form_leads": 211,
+  "discovery_yes": 169
  },
  {
   "ad": "Static_WC_Better than the paper hat",
@@ -56,8 +56,8 @@
  },
  {
   "ad": "Static_Debit Order_1",
-  "form_leads": 2,
-  "discovery_yes": 2
+  "form_leads": 3,
+  "discovery_yes": 3
  },
  {
   "ad": "Static_Back to School_2",

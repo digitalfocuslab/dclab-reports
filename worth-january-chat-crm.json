@@ -3,84 +3,84 @@
   "since": "2026-12-02",
   "stages": [
    {
-    "key": "raw_contact",
-    "label": "Raw Contact",
-    "count": 391
-   },
-   {
     "key": "general",
     "label": "General",
-    "count": 392
+    "count": 395
+   },
+   {
+    "key": "welcome_call",
+    "label": "Welcome Call",
+    "count": 1
    }
   ],
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 231,
-    "raw_contact": 173,
-    "general": 174
+    "leads": 233,
+    "general": 175,
+    "welcome_call": 0
    },
    {
     "ad": "Static_WC_The December receipt",
-    "leads": 199,
-    "raw_contact": 180,
-    "general": 180
+    "leads": 201,
+    "general": 180,
+    "welcome_call": 1
    },
    {
     "ad": "Static_WC_Better than the paper hat",
     "leads": 27,
-    "raw_contact": 21,
-    "general": 21
+    "general": 21,
+    "welcome_call": 0
    },
    {
     "ad": "Carousel_Medical Aid",
     "leads": 7,
-    "raw_contact": 7,
-    "general": 7
+    "general": 7,
+    "welcome_call": 0
    },
    {
     "ad": "Static_Medical Aid_1",
-    "leads": 2,
-    "raw_contact": 2,
-    "general": 2
+    "leads": 3,
+    "general": 3,
+    "welcome_call": 0
+   },
+   {
+    "ad": "Carousel_Debit Order",
+    "leads": 3,
+    "general": 3,
+    "welcome_call": 0
    },
    {
     "ad": "Video_Debit Order",
     "leads": 2,
-    "raw_contact": 2,
-    "general": 2
-   },
-   {
-    "ad": "Carousel_Debit Order",
-    "leads": 2,
-    "raw_contact": 2,
-    "general": 2
+    "general": 2,
+    "welcome_call": 0
    },
    {
     "ad": "Static_Debit Order_1",
     "leads": 1,
-    "raw_contact": 1,
-    "general": 1
+    "general": 1,
+    "welcome_call": 0
    },
    {
     "ad": "Video_Statement",
     "leads": 1,
-    "raw_contact": 1,
-    "general": 1
+    "general": 1,
+    "welcome_call": 0
    },
    {
     "ad": "Video_Back to School",
     "leads": 1,
-    "raw_contact": 1,
-    "general": 1
+    "general": 1,
+    "welcome_call": 0
    },
    {
     "ad": "Static_WC_Save me some",
     "leads": 1,
-    "raw_contact": 1,
-    "general": 1
+    "general": 1,
+    "welcome_call": 0
    }
   ],
-  "leads_since": 474
+  "leads_since": 480
  }
 ]
