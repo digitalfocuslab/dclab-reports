@@ -5,7 +5,7 @@
    {
     "key": "general",
     "label": "General",
-    "count": 395
+    "count": 396
    },
    {
     "key": "welcome_call",
@@ -16,13 +16,13 @@
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 234,
-    "general": 175,
+    "leads": 235,
+    "general": 176,
     "welcome_call": 0
    },
    {
     "ad": "Static_WC_The December receipt",
-    "leads": 201,
+    "leads": 204,
     "general": 180,
     "welcome_call": 1
    },
@@ -81,6 +81,6 @@
     "welcome_call": 0
    }
   ],
-  "leads_since": 483
+  "leads_since": 487
  }
 ]
