@@ -24,7 +24,7 @@ SAST = timezone(timedelta(hours=2))
 # Lead stages Worth's Zoho CRM sends back to Meta (Conversions API). Meta ties each one to the ad
 # that brought the lead in. Add a stage here once it starts arriving: (Windsor event key, label).
 CRM_START = "2026-12-02"             # first day CRM events reached Meta
-CRM_STAGES = [("raw_contact", "Raw Contact"), ("general", "General")]
+CRM_STAGES = [("general", "General"), ("welcome_call", "Welcome Call")]
 
 KEY = os.environ.get("WINDSOR_API_KEY", "").strip()
 if not KEY:
