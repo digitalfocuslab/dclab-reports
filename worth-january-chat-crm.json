@@ -5,7 +5,7 @@
    {
     "key": "general",
     "label": "General",
-    "count": 477
+    "count": 478
    },
    {
     "key": "welcome_call",
@@ -22,8 +22,8 @@
    },
    {
     "ad": "Static_WC_The December receipt",
-    "leads": 216,
-    "general": 193,
+    "leads": 217,
+    "general": 194,
     "welcome_call": 1
    },
    {
@@ -81,6 +81,6 @@
     "welcome_call": 0
    }
   ],
-  "leads_since": 571
+  "leads_since": 572
  }
 ]
