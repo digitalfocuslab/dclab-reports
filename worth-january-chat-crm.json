@@ -16,7 +16,7 @@
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 254,
+    "leads": 255,
     "general": 194,
     "welcome_call": 0
    },
@@ -81,6 +81,6 @@
     "welcome_call": 0
    }
   ],
-  "leads_since": 526
+  "leads_since": 527
  }
 ]
