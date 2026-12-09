@@ -5,7 +5,7 @@
    {
     "key": "general",
     "label": "General",
-    "count": 445
+    "count": 458
    },
    {
     "key": "welcome_call",
@@ -16,26 +16,26 @@
   "ads": [
    {
     "ad": "Static_WC_January has already spent your salary",
-    "leads": 267,
-    "general": 204,
+    "leads": 276,
+    "general": 214,
     "welcome_call": 0
    },
    {
     "ad": "Static_WC_The December receipt",
-    "leads": 215,
-    "general": 192,
+    "leads": 216,
+    "general": 193,
     "welcome_call": 1
    },
    {
     "ad": "Static_WC_Better than the paper hat",
-    "leads": 29,
-    "general": 22,
+    "leads": 30,
+    "general": 23,
     "welcome_call": 0
    },
    {
     "ad": "Carousel_Medical Aid",
-    "leads": 9,
-    "general": 9,
+    "leads": 10,
+    "general": 10,
     "welcome_call": 0
    },
    {
@@ -81,6 +81,6 @@
     "welcome_call": 0
    }
   ],
-  "leads_since": 540
+  "leads_since": 552
  }
 ]
