@@ -85,9 +85,16 @@
  },
  {
   "date": "2026-12-09",
-  "spend": 2634.6,
-  "impressions": 34479,
+  "spend": 2636.33,
+  "impressions": 34504,
   "clicks": 598,
   "leads": 46
+ },
+ {
+  "date": "2026-12-10",
+  "spend": 0.0,
+  "impressions": 0,
+  "clicks": 0,
+  "leads": 0
  }
 ]
