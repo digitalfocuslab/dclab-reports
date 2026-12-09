@@ -1,8 +1,8 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "form_leads": 401,
-  "discovery_yes": 332
+  "form_leads": 407,
+  "discovery_yes": 338
  },
  {
   "ad": "Static_WC_The December receipt",
@@ -11,8 +11,8 @@
  },
  {
   "ad": "Static_WC_Better than the paper hat",
-  "form_leads": 79,
-  "discovery_yes": 62
+  "form_leads": 80,
+  "discovery_yes": 63
  },
  {
   "ad": "Static_WC_Save me some",
@@ -51,7 +51,7 @@
  },
  {
   "ad": "Carousel_Medical Aid",
-  "form_leads": 9,
+  "form_leads": 10,
   "discovery_yes": 1
  },
  {
