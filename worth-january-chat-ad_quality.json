@@ -20,14 +20,14 @@
   "discovery_yes": 7
  },
  {
-  "ad": "Video_Debit Order",
-  "form_leads": 3,
-  "discovery_yes": 1
- },
- {
   "ad": "Static_Debit Order_1",
   "form_leads": 9,
   "discovery_yes": 9
+ },
+ {
+  "ad": "Video_Debit Order",
+  "form_leads": 3,
+  "discovery_yes": 1
  },
  {
   "ad": "Static_Medical Aid_1",

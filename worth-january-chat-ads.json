@@ -1,11 +1,11 @@
 [
  {
   "ad": "Static_WC_January has already spent your salary",
-  "spend": 19719.21,
-  "impressions": 228386,
-  "clicks": 4365,
+  "spend": 19719.45,
+  "impressions": 228389,
+  "clicks": 4366,
   "leads": 425,
-  "spend_3d": 3929.4,
+  "spend_3d": 3929.64,
   "leads_3d": 75
  },
  {
@@ -36,6 +36,15 @@
   "leads_3d": 2
  },
  {
+  "ad": "Static_Debit Order_1",
+  "spend": 401.91,
+  "impressions": 5874,
+  "clicks": 70,
+  "leads": 9,
+  "spend_3d": 342.05,
+  "leads_3d": 7
+ },
+ {
   "ad": "Video_Debit Order",
   "spend": 401.89,
   "impressions": 1320,
@@ -43,15 +52,6 @@
   "leads": 3,
   "spend_3d": 13.55,
   "leads_3d": 0
- },
- {
-  "ad": "Static_Debit Order_1",
-  "spend": 401.87,
-  "impressions": 5873,
-  "clicks": 70,
-  "leads": 9,
-  "spend_3d": 342.01,
-  "leads_3d": 7
  },
  {
   "ad": "Static_Medical Aid_1",
